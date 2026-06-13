@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduTech LMS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div><h1 id="appName">EduTech LMS</h1><p>Courses • Lessons • Quiz • Assignment • Certificate</p></div>
+    <button id="logoutBtn" class="hidden" onclick="logout()">Logout</button>
+  </header>
+  <main>
+    <section id="auth" class="card auth-card">
+      <h2>Login</h2>
+      <input id="loginEmail" placeholder="Email" value="geneprosperabiotech@gmail.com" />
+      <input id="loginPassword" type="password" placeholder="Password" value="admin1234" />
+      <button onclick="login()">Login</button>
+      <hr>
+      <h3>Student Registration</h3>
+      <input id="regName" placeholder="Student name" />
+      <input id="regEmail" placeholder="Student email" />
+      <input id="regPassword" type="password" placeholder="Password" />
+      <button onclick="register()">Register as Student</button>
+    </section>
+
+    <section id="app" class="hidden">
+      <div class="stats">
+        <div class="card"><b>Students</b><span id="students">0</span></div>
+        <div class="card"><b>Courses</b><span id="coursesCount">0</span></div>
+        <div class="card"><b>Enrollments</b><span id="enrollments">0</span></div>
+      </div>
+
+      <section id="adminPanel" class="card hidden">
+        <h2>Admin: Add Course</h2>
+        <div class="grid">
+          <input id="courseTitle" placeholder="Course title" />
+          <input id="courseCategory" placeholder="Category" />
+          <input id="courseInstructor" placeholder="Instructor" />
+          <input id="coursePrice" type="number" placeholder="Price" value="0" />
+          <textarea id="courseDescription" placeholder="Course description"></textarea>
+          <input id="courseImage" placeholder="Image URL optional" />
+        </div>
+        <button onclick="addCourse()">Add Course</button>
+        <h2>Admin: Add Lesson</h2>
+        <div class="grid">
+          <select id="lessonCourse"></select>
+          <input id="lessonTitle" placeholder="Lesson title" />
+          <input id="lessonVideo" placeholder="YouTube embed URL" />
+          <input id="lessonNote" placeholder="PDF/Note URL optional" />
+          <input id="lessonOrder" type="number" placeholder="Order" value="1" />
+          <textarea id="lessonContent" placeholder="Lesson description"></textarea>
+        </div>
+        <button onclick="addLesson()">Add Lesson</button>
+      </section>
+
+      <section class="card">
+        <h2>Course Dashboard</h2>
+        <div id="courseList" class="course-grid"></div>
+      </section>
+
+      <section id="courseDetail" class="card hidden"></section>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
